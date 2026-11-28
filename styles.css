@@ -571,6 +571,7 @@ a.info-item-link:hover .info-val{color:var(--white)}
   clip-path:polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%);
 }
 .f-submit:hover,.f-submit:focus-visible{background:var(--purple-hi)}
+.f-submit:disabled{opacity:.75;cursor:progress;background:var(--purple)}
 .f-submit:focus-visible{outline:2px solid var(--purple-hi);outline-offset:3px}
 
 /* ── FOOTER ── */
