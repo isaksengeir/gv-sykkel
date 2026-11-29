@@ -154,7 +154,7 @@
       }else if(err){err.remove();el.removeAttribute('aria-invalid');el.removeAttribute('aria-describedby');}
       return !k;
     }
-    var fields=form.querySelectorAll('[required],input[type=email],input[type=tel]'),tried=false,sending=false,btn=form.querySelector('.f-submit');
+    var fields=form.querySelectorAll('[required],input[type=email],input[type=tel]'),tried=false,sending=false,btn=form.querySelector('.f-submit'),SENT='gv-form-sent';
     // knappen låses etter første innsending: et nytt klikk mens Formspree svarer ville sendt skjemaet én gang til (to e-poster)
     function unlock(){sending=false;if(!btn)return;btn.disabled=false;btn.removeAttribute('aria-busy');
       var t=btn.getAttribute(document.documentElement.lang==='en'?'data-en':'data-no');if(t)btn.innerHTML=t;}
@@ -164,11 +164,17 @@
       fields.forEach(function(el){if(!check(el)&&!first)first=el;});
       if(first){e.preventDefault();first.focus();return;}
       sending=true;
+      try{sessionStorage.setItem(SENT,'1');}catch(err){}
       if(btn){btn.disabled=true;btn.setAttribute('aria-busy','true');btn.textContent=document.documentElement.lang==='en'?'Sending …':'Sender …';}
       setTimeout(unlock,10000);   // reserve hvis siden ikke kommer videre (f.eks. uten nett)
     });
-    // tilbake-knappen kan vise siden fra hurtigbufferen med knappen fortsatt låst
-    window.addEventListener('pageshow',function(ev){if(ev.persisted)unlock();});
+    // Tilbake fra Formspree-siden: nettleseren viser skjemaet fortsatt utfylt (fra hurtigbufferen eller
+    // ved å fylle feltene inn igjen), og et nytt trykk sender det en gang til. Er det sendt, tømmes det.
+    window.addEventListener('pageshow',function(ev){
+      var sent=null;try{sent=sessionStorage.getItem(SENT);sessionStorage.removeItem(SENT);}catch(err){}
+      if(sent){form.reset();tried=false;}
+      if(ev.persisted||sent)unlock();
+    });
     fields.forEach(function(el){
       // før første sendeforsøk: bare sjekk felt som er fylt inn (ikke mas om tomme felt)
       el.addEventListener('blur',function(){if(tried||el.value.trim())check(el);});
