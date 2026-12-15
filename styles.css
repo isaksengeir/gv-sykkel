@@ -606,6 +606,8 @@ footer small{font-size:.8rem;color:var(--muted)}
    RESPONSIVE
    ============================================ */
 @media(max-width:899px){
+  .reviews{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:.8rem;background:none;align-items:stretch;padding-bottom:.4rem;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:var(--purple) transparent}
+  .review{flex:0 0 82%;scroll-snap-align:start}
   .nav-links{display:none}
   .hamburger{display:flex}
   .about-grid,.services-head,.contact-grid{grid-template-columns:1fr;gap:2rem}
@@ -908,14 +910,25 @@ footer small{font-size:.8rem;color:var(--muted)}
 .step p{font-size:.97rem;line-height:1.65;color:var(--text)}
 
 /* Omtaler fra Google */
-.reviews{display:grid;grid-template-columns:repeat(2,1fr);gap:2px;background:rgba(123,47,190,.1)}
-.review{background:var(--bg2);padding:2rem 1.8rem 2.2rem;margin:0;display:flex;flex-direction:column;gap:.9rem}
-.review blockquote{font-size:.97rem;line-height:1.65;color:var(--text);margin:0;flex:1}
-.review figcaption{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.85rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.sec-rev{padding:3rem 0}
+.reviews-top{display:flex;align-items:center;gap:.7rem;margin-bottom:1.2rem;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1.1rem;letter-spacing:.06em;text-transform:uppercase;color:var(--white)}
+.reviews{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:rgba(123,47,190,.1);align-items:start}
+.review{background:var(--bg2);padding:1.3rem 1.2rem 1.4rem;margin:0;display:flex;flex-direction:column;gap:.6rem;align-self:stretch}
+.review blockquote{font-size:.92rem;line-height:1.55;color:var(--text);margin:0}
+.review blockquote.clamp{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow:hidden}
+.rm-t{position:absolute;opacity:0;pointer-events:none}
+.rm-t:checked+blockquote.clamp{display:block;-webkit-line-clamp:unset;line-clamp:unset}
+.rm{cursor:pointer;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;color:var(--purple-hi);align-self:flex-start}
+.rm-less,.rm-t:checked~.rm .rm-more{display:none}
+.rm-t:checked~.rm .rm-less{display:inline}
+.rm-t:focus-visible~.rm{outline:2px solid var(--purple-hi);outline-offset:3px}
+.review figcaption{margin-top:auto;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 .stars{display:flex;align-items:center;gap:.7rem}
 .stars-row{display:inline-flex;gap:2px;color:var(--purple-hi);vertical-align:middle}
 .stars-score{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;letter-spacing:.04em;color:var(--white)}
-.reviews-top{display:flex;align-items:center;gap:.7rem;margin-top:1rem;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1.1rem;letter-spacing:.06em;text-transform:uppercase;color:var(--white)}
+.hero-rating{display:inline-flex;align-items:center;gap:.5rem;margin-top:1.3rem;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.9rem;letter-spacing:.08em;text-transform:uppercase;color:var(--text);text-decoration:none;opacity:.9;transition:color .2s;animation:fade-up .8s 1.25s both}
+.hero-rating:hover,.hero-rating:focus-visible{color:var(--white)}
+.hero-rating .stars-row svg{width:13px;height:13px}
 
 /* Kort som lenker videre */
 .promo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
@@ -980,7 +993,7 @@ footer small{font-size:.8rem;color:var(--muted)}
 .foot-links a:hover{color:var(--purple-hi)}
 
 @media(max-width:899px){
-  .steps,.promo-grid,.reviews{grid-template-columns:1fr}
+  .steps,.promo-grid{grid-template-columns:1fr}
   .split{grid-template-columns:1fr;gap:2.2rem}
   .split.flip>:first-child{order:0}
   .promo{display:grid;grid-template-columns:38% 1fr}
