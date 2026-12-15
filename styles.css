@@ -907,6 +907,16 @@ footer small{font-size:.8rem;color:var(--muted)}
 }
 .step p{font-size:.97rem;line-height:1.65;color:var(--text)}
 
+/* Omtaler fra Google */
+.reviews{display:grid;grid-template-columns:repeat(2,1fr);gap:2px;background:rgba(123,47,190,.1)}
+.review{background:var(--bg2);padding:2rem 1.8rem 2.2rem;margin:0;display:flex;flex-direction:column;gap:.9rem}
+.review blockquote{font-size:.97rem;line-height:1.65;color:var(--text);margin:0;flex:1}
+.review figcaption{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.85rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.stars{display:flex;align-items:center;gap:.7rem}
+.stars-row{display:inline-flex;gap:2px;color:var(--purple-hi);vertical-align:middle}
+.stars-score{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;letter-spacing:.04em;color:var(--white)}
+.reviews-top{display:flex;align-items:center;gap:.7rem;margin-top:1rem;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1.1rem;letter-spacing:.06em;text-transform:uppercase;color:var(--white)}
+
 /* Kort som lenker videre */
 .promo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
 .promo{
@@ -970,7 +980,7 @@ footer small{font-size:.8rem;color:var(--muted)}
 .foot-links a:hover{color:var(--purple-hi)}
 
 @media(max-width:899px){
-  .steps,.promo-grid{grid-template-columns:1fr}
+  .steps,.promo-grid,.reviews{grid-template-columns:1fr}
   .split{grid-template-columns:1fr;gap:2.2rem}
   .split.flip>:first-child{order:0}
   .promo{display:grid;grid-template-columns:38% 1fr}
