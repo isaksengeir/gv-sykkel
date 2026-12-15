@@ -914,7 +914,7 @@ footer small{font-size:.8rem;color:var(--muted)}
 .reviews-top{display:flex;align-items:center;gap:.7rem;margin-bottom:1.2rem;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1.1rem;letter-spacing:.06em;text-transform:uppercase;color:var(--white)}
 .reviews{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:rgba(123,47,190,.1);align-items:start}
 .review{background:var(--bg2);padding:1.3rem 1.2rem 1.4rem;margin:0;display:flex;flex-direction:column;gap:.6rem;align-self:stretch}
-.review blockquote{font-size:.92rem;line-height:1.55;color:var(--text);margin:0}
+.review blockquote{font-style:italic;font-size:.92rem;line-height:1.55;color:var(--text);margin:0}
 .review blockquote.clamp{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow:hidden}
 .rm-t{position:absolute;opacity:0;pointer-events:none}
 .rm-t:checked+blockquote.clamp{display:block;-webkit-line-clamp:unset;line-clamp:unset}
@@ -923,6 +923,8 @@ footer small{font-size:.8rem;color:var(--muted)}
 .rm-t:checked~.rm .rm-less{display:inline}
 .rm-t:focus-visible~.rm{outline:2px solid var(--purple-hi);outline-offset:3px}
 .review figcaption{margin-top:auto;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.tr-note{display:block;margin-top:.2rem;font-weight:500;letter-spacing:.06em;text-transform:none;font-size:.78rem;opacity:.85}
+.tr-note:empty{display:none}
 .stars{display:flex;align-items:center;gap:.7rem}
 .stars-row{display:inline-flex;gap:2px;color:var(--purple-hi);vertical-align:middle}
 .stars-score{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;letter-spacing:.04em;color:var(--white)}
