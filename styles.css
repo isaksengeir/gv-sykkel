@@ -1031,3 +1031,92 @@ footer small{font-size:.8rem;color:var(--muted)}
 }
 .foot-links a[aria-current="page"]{color:var(--purple-hi)}
 @media(max-width:519px){.legal{padding:3.2rem 0 4.2rem}}
+
+/* ── Forslag: verkstedpreg ── */
+.hero-photo{position:absolute;inset:0;background:url(media/web/hero-garasje.jpg) 50% 45%/cover no-repeat}
+.hero-photo::after{content:'';position:absolute;inset:0;background:
+  radial-gradient(ellipse 55% 60% at 50% 52%,rgba(7,7,16,.80) 0%,rgba(7,7,16,.62) 60%,rgba(7,7,16,.5) 100%),
+  linear-gradient(to bottom,rgba(7,7,16,.45) 0%,rgba(7,7,16,0) 25%,rgba(7,7,16,0) 70%,var(--bg) 100%)}
+.hero-bg{opacity:.7}
+
+.recent-head{display:flex;justify-content:space-between;align-items:baseline;gap:.6rem 1.5rem;flex-wrap:wrap;margin-bottom:1.4rem}
+.recent-title{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:clamp(2rem,4.5vw,2.8rem);line-height:1;color:var(--white);letter-spacing:.01em}
+.recent-more,.recent-note{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.9rem;letter-spacing:.08em;text-transform:uppercase;text-decoration:none}
+.recent-more{color:var(--purple-hi)}
+.recent-more:hover{color:var(--white)}
+.recent-note{color:var(--muted)}
+.recent-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.recent-item{margin:0;background:var(--bg2);border:1px solid var(--border);overflow:hidden}
+.recent-item img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;display:block;cursor:zoom-in;transition:transform .45s}
+.recent-item:hover img{transform:scale(1.04)}
+.recent-item figcaption{position:relative;background:var(--bg2);padding:.7rem .9rem .85rem;display:flex;flex-direction:column;gap:.1rem}
+.recent-item strong{font-family:'Barlow Condensed',sans-serif;font-size:1.02rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--white)}
+.recent-item span{font-size:.88rem;color:var(--muted)}
+
+.stock-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:1.4rem;align-items:stretch}
+.bike-card{background:var(--bg2);border:1px solid var(--border);border-left:3px solid var(--purple-hi);display:flex;flex-direction:column}
+.bike-media{position:relative;overflow:hidden}
+.bike-media img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;display:block;cursor:zoom-in}
+.bike-status{position:absolute;top:1rem;left:1rem;background:var(--purple);color:#fff;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;padding:.3rem .75rem}
+.bike-card.sold .bike-status{background:#2a2a36;color:var(--muted)}
+.bike-card.sold .bike-media img{filter:grayscale(.7) brightness(.7)}
+.bike-body{padding:1.4rem 1.5rem 1.5rem;display:flex;flex-direction:column;gap:.9rem;flex:1}
+.bike-name{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:2rem;line-height:1;color:var(--white)}
+.bike-type{color:var(--muted);font-size:.95rem;margin-top:-.4rem}
+.bike-specs{display:grid;grid-template-columns:1fr 1fr;gap:.7rem 1.2rem;margin:0}
+.bike-specs div{border-top:1px solid var(--border);padding-top:.45rem}
+.bike-specs dt{font-family:'Barlow Condensed',sans-serif;font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--purple-hi)}
+.bike-specs dd{margin:0;color:var(--text);font-size:.95rem}
+.bike-foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;padding-top:.4rem}
+.bike-price{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1.25rem;letter-spacing:.04em;text-transform:uppercase;color:var(--white)}
+.bike-next{border-left-style:dashed;justify-content:center;padding:2rem 1.8rem;gap:1rem}
+.bike-next-kicker{font-family:'Bebas Neue',sans-serif;font-size:2rem;line-height:1;color:var(--white)}
+.bike-next-text{color:var(--text);line-height:1.65}
+.bike-next .btn{align-self:flex-start}
+
+@media(max-width:899px){
+  .recent-grid{grid-template-columns:repeat(2,1fr)}
+  .stock-grid{grid-template-columns:1fr}
+}
+@media(max-width:519px){
+  .recent-grid{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:78%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:.4rem}
+  .recent-item{scroll-snap-align:start}
+  .bike-specs{grid-template-columns:1fr}
+}
+
+/* Mobil: ekte skilt på dørkarmen i stedet for tegnet logo */
+@media(max-width:599px){
+  .hero-photo{background-image:url(media/web/hero-garasje-mobil.jpg);background-position:50% 0}
+  .hero-photo::after{background:linear-gradient(to bottom,rgba(7,7,16,.72) 0%,rgba(7,7,16,.5) 9%,rgba(7,7,16,.32) 14%,rgba(7,7,16,.32) 33%,rgba(7,7,16,.8) 41%,rgba(7,7,16,.82) 85%,var(--bg) 100%)}
+  .hero .wheel-wrap{visibility:hidden}
+}
+
+/* Prisliste som verkstedtavle */
+.board{position:relative;border-radius:6px;padding:2.4rem 2.6rem 2rem;
+  background:
+    radial-gradient(ellipse 80% 60% at 30% 20%,rgba(255,255,255,.035),transparent 70%),
+    repeating-linear-gradient(115deg,rgba(255,255,255,.012) 0 2px,transparent 2px 7px),
+    #14141d;
+  border:10px solid #22202c;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.05),inset 0 0 60px rgba(0,0,0,.55),0 18px 40px rgba(0,0,0,.45)}
+.board::before,.board::after{content:'';position:absolute;top:-6px;width:9px;height:9px;border-radius:50%;
+  background:radial-gradient(circle at 35% 35%,#c9c6d6,#6d6a7a 60%,#3a3844);box-shadow:0 1px 2px rgba(0,0,0,.6)}
+.board::before{left:-6px}.board::after{right:-6px}
+.board-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:.4rem 1.5rem;
+  padding-bottom:1rem;margin-bottom:1.6rem;border-bottom:2px solid rgba(242,240,255,.14)}
+.board-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(2rem,4.5vw,2.8rem);letter-spacing:.04em;color:var(--white);line-height:1}
+.board-date{font-family:Consolas,'SF Mono',ui-monospace,monospace;font-size:.82rem;color:var(--muted)}
+.board-cols{columns:2;column-gap:3.2rem}
+.board-group{break-inside:avoid;margin-bottom:1.9rem}
+.board-cat{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.95rem;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--purple-hi);margin-bottom:.7rem}
+.board-list{list-style:none;margin:0;padding:0}
+.b-row{display:flex;align-items:baseline;gap:.5rem;padding:.38rem 0}
+.b-name{color:var(--white);font-size:.98rem;line-height:1.35}
+.b-name small{display:block;font-size:.8rem;color:var(--muted);font-style:italic}
+.b-dots{flex:1;min-width:1.2rem;border-bottom:2px dotted rgba(192,190,221,.28);transform:translateY(-.3em);align-self:flex-start;margin-top:1em}
+.b-price{font-family:Consolas,'SF Mono',ui-monospace,monospace;font-weight:700;font-size:1rem;color:var(--white);white-space:nowrap;align-self:flex-start}
+.board-foot{margin-top:.6rem;padding-top:1rem;border-top:2px solid rgba(242,240,255,.14);
+  font-family:Consolas,'SF Mono',ui-monospace,monospace;font-size:.8rem;color:var(--muted);text-align:center}
+@media(max-width:799px){.board-cols{columns:1}.board{padding:1.8rem 1.2rem 1.4rem;border-width:7px}}
+@media(max-width:519px){.b-name{font-size:.92rem}.b-price{font-size:.92rem}}
