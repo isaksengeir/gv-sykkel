@@ -1138,3 +1138,11 @@ footer small{font-size:.8rem;color:var(--muted)}
   .brands-label{grid-area:label}.brands-cta{grid-area:cta;justify-self:end}
   .brands-list{grid-area:list;flex-wrap:nowrap;justify-content:space-between}
 }
+/* Merker: logoer i rutenett */
+.brands-list,.brands-list[class]{display:grid;grid-template-columns:repeat(5,1fr);gap:1.3rem 2rem;align-items:center;justify-items:center}
+.brands-list li{height:34px;width:100%;display:flex;align-items:center;justify-content:center}
+.brands-list img{height:22px;width:auto;max-width:132px;object-fit:contain;filter:brightness(0) invert(1);opacity:.62;transition:opacity .25s,filter .25s}
+.brands-list li:hover img{opacity:1;filter:brightness(0) invert(1) drop-shadow(0 0 10px rgba(160,64,240,.7))}
+.brands-list .brand-txt{font-size:clamp(1.1rem,1.8vw,1.4rem)}
+@media(max-width:899px){.brands-list,.brands-list[class]{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:519px){.brands-list,.brands-list[class]{gap:1rem .8rem}.brands-list img{height:18px;max-width:96px}.brands-list .brand-txt{font-size:1.02rem}}
