@@ -1120,3 +1120,29 @@ footer small{font-size:.8rem;color:var(--muted)}
   font-family:Consolas,'SF Mono',ui-monospace,monospace;font-size:.8rem;color:var(--muted);text-align:center}
 @media(max-width:799px){.board-cols{columns:1}.board{padding:1.8rem 1.2rem 1.4rem;border-width:7px}}
 @media(max-width:519px){.b-name{font-size:.92rem}.b-price{font-size:.92rem}}
+
+/* Merker-stripe under hero */
+.brands{position:relative;z-index:2;padding:1.6rem 0;background:var(--bg2);border-top:1px solid var(--border)}
+.brands-inner{display:flex;align-items:center;gap:1.2rem 2.4rem;flex-wrap:wrap;justify-content:space-between}
+.brands-label{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.8rem;letter-spacing:.24em;text-transform:uppercase;color:var(--purple-hi);margin:0;white-space:nowrap}
+.brands-list{list-style:none;margin:0;padding:0;display:flex;flex:1;justify-content:space-around;align-items:center;gap:.6rem 2.2rem;flex-wrap:wrap}
+.brands-list li{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-style:italic;font-size:clamp(1.25rem,2.2vw,1.7rem);
+  letter-spacing:.06em;text-transform:uppercase;color:rgba(242,240,255,.55);transition:color .25s,text-shadow .25s}
+.brands-list li:hover{color:var(--white);text-shadow:0 0 18px rgba(160,64,240,.55)}
+.brands-cta{font-size:.88rem;color:var(--muted);text-decoration:none;white-space:nowrap;border-bottom:1px solid var(--border);padding-bottom:2px}
+.brands-cta:hover{color:var(--white);border-color:var(--purple-hi)}
+@media(max-width:899px){.brands-inner{justify-content:center;text-align:center}.brands-label{width:100%}.brands-list{flex-basis:100%;justify-content:center}}
+@media(max-width:519px){.brands-list{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem .5rem}.brands-list li{font-size:1.15rem}}
+@media(min-width:900px){
+  .brands-inner{display:grid;grid-template-columns:1fr auto;grid-template-areas:"label cta" "list list";gap:1rem 2rem}
+  .brands-label{grid-area:label}.brands-cta{grid-area:cta;justify-self:end}
+  .brands-list{grid-area:list;flex-wrap:nowrap;justify-content:space-between}
+}
+/* Merker: logoer i rutenett */
+.brands-list,.brands-list[class]{display:grid;grid-template-columns:repeat(5,1fr);gap:1.3rem 2rem;align-items:center;justify-items:center}
+.brands-list li{height:34px;width:100%;display:flex;align-items:center;justify-content:center}
+.brands-list img{height:22px;width:auto;max-width:132px;object-fit:contain;filter:brightness(0) invert(1);opacity:.62;transition:opacity .25s,filter .25s}
+.brands-list li:hover img{opacity:1;filter:brightness(0) invert(1) drop-shadow(0 0 10px rgba(160,64,240,.7))}
+.brands-list .brand-txt{font-size:clamp(1.1rem,1.8vw,1.4rem)}
+@media(max-width:899px){.brands-list,.brands-list[class]{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:519px){.brands-list,.brands-list[class]{gap:1rem .8rem}.brands-list img{height:18px;max-width:96px}.brands-list .brand-txt{font-size:1.02rem}}
